@@ -1,0 +1,187 @@
+.page {
+  --page-bg: radial-gradient(circle at 20% 0%, #242938 0%, #1a1f2d 35%, #171b26 100%);
+  --canvas-bg: linear-gradient(180deg, #1f2431 0%, #1a1f2b 100%);
+  --controls-bg: rgba(15, 16, 24, 0.82);
+  --controls-border: rgba(255, 255, 255, 0.12);
+  --controls-text: #f2f5ff;
+  --controls-pill: rgba(255, 255, 255, 0.08);
+  --controls-btn: rgba(90, 100, 255, 0.35);
+  --track-bg: rgba(255, 255, 255, 0.08);
+  --track-active: rgba(95, 115, 255, 0.68);
+  --connector: rgba(255, 255, 255, 0.9);
+  --node-bg: linear-gradient(180deg, #4f62f2 0%, #4055de 100%);
+  --node-text: #f6f8ff;
+
+  min-height: 100vh;
+  padding: 20px;
+  background: var(--page-bg);
+}
+
+.dark {
+  --page-bg: radial-gradient(circle at 20% 0%, #242938 0%, #1a1f2d 35%, #171b26 100%);
+  --canvas-bg: linear-gradient(180deg, #1f2431 0%, #1a1f2b 100%);
+  --controls-bg: rgba(15, 16, 24, 0.82);
+  --controls-border: rgba(255, 255, 255, 0.12);
+  --controls-text: #f2f5ff;
+  --controls-pill: rgba(255, 255, 255, 0.08);
+  --controls-btn: rgba(90, 100, 255, 0.35);
+  --track-bg: rgba(255, 255, 255, 0.08);
+  --track-active: rgba(95, 115, 255, 0.68);
+  --connector: rgba(255, 255, 255, 0.9);
+  --node-bg: linear-gradient(180deg, #4f62f2 0%, #4055de 100%);
+  --node-text: #f6f8ff;
+}
+
+.light {
+  --page-bg: radial-gradient(circle at 20% 0%, #f3f7ff 0%, #e9eef9 45%, #dee5f3 100%);
+  --canvas-bg: linear-gradient(180deg, #f9fbff 0%, #edf2fa 100%);
+  --controls-bg: rgba(255, 255, 255, 0.92);
+  --controls-border: rgba(30, 54, 90, 0.16);
+  --controls-text: #233046;
+  --controls-pill: rgba(38, 60, 94, 0.1);
+  --controls-btn: rgba(72, 106, 173, 0.2);
+  --track-bg: rgba(38, 60, 94, 0.12);
+  --track-active: rgba(58, 95, 169, 0.7);
+  --connector: rgba(42, 58, 84, 0.7);
+  --node-bg: linear-gradient(180deg, #365ac6 0%, #2f49a8 100%);
+  --node-text: #f8faff;
+}
+
+.canvas {
+  position: relative;
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  aspect-ratio: 16 / 15;
+  min-height: 730px;
+  border-radius: 18px;
+  background: var(--canvas-bg);
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+
+.canvas:active {
+  cursor: grabbing;
+}
+
+.controls {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--controls-bg);
+  border: 1px solid var(--controls-border);
+}
+
+.trackSwitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--track-bg);
+}
+
+.trackSwitch button {
+  min-width: 92px;
+}
+
+.activeTrack {
+  background: var(--track-active) !important;
+}
+
+.controls button,
+.controls span {
+  height: 30px;
+  border-radius: 8px;
+}
+
+.controls button {
+  min-width: 30px;
+  border: 0;
+  color: var(--controls-text);
+  background: var(--controls-btn);
+  cursor: pointer;
+}
+
+.controls span {
+  min-width: 56px;
+  display: grid;
+  place-items: center;
+  color: var(--controls-text);
+  font-size: 0.85rem;
+  background: var(--controls-pill);
+}
+
+.viewport {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+
+.links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.links path {
+  fill: none;
+  stroke: var(--connector);
+  stroke-width: 0.38;
+  stroke-linecap: round;
+}
+
+.node {
+  position: absolute;
+  min-width: 120px;
+  border-radius: 6px;
+  background: var(--node-bg);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24);
+  padding: 8px;
+  color: var(--node-text);
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  cursor: grab;
+  user-select: none;
+}
+
+.node:active {
+  cursor: grabbing;
+}
+
+.node h2 {
+  margin: 0;
+  font-size: clamp(11px, 0.95vw, 15px);
+  text-align: center;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding: 10px;
+  }
+
+  .canvas {
+    min-height: 640px;
+  }
+
+  .node {
+    min-width: 84px;
+    padding: 6px;
+  }
+
+  .controls {
+    flex-wrap: wrap;
+    max-width: calc(100% - 24px);
+  }
+}

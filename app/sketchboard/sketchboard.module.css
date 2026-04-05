@@ -1,0 +1,56 @@
+.page {
+  min-height: 100vh;
+  padding: 70px 14px 14px;
+}
+
+.panel {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  border-radius: 18px;
+  border: 1px solid rgba(84, 61, 38, 0.15);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 16px 40px rgba(84, 61, 38, 0.15);
+  padding: 14px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.toolbar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(247, 240, 232, 0.95);
+  color: #2f2418;
+}
+
+.toolbar input[type="range"] {
+  width: 120px;
+}
+
+.toolbar button {
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: #ff8f5c;
+  color: #fff;
+}
+
+.canvas {
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 180px);
+  display: block;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid rgba(84, 61, 38, 0.18);
+  touch-action: none;
+  cursor: crosshair;
+}

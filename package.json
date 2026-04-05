@@ -1,0 +1,21 @@
+{
+  "name": "sketchboard-next",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "dev": "next dev",
+    "build": "next build",
+    "rebuild": "npm run clean && npm run build",
+    "start": "node .next/standalone/server.js",
+    "start:next": "next start"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "dependencies": {
+    "next": "15.2.4",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  }
+}
